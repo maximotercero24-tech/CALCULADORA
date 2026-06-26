@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pedido Difusor</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background: radial-gradient(circle at top, #0b1a3a, #000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.card{
+  background: linear-gradient(180deg,#0b1a3a,#050505);
+  border-radius:22px;
+  width:320px;
+  padding:25px;
+  color:white;
+  text-align:center;
+  box-shadow: 0 0 40px rgba(0,0,0,0.9);
+}
+
+h2{
+  color:white;
+  letter-spacing:3px;
+}
+
+.product{
+  font-size:20px;
+  font-weight:bold;
+}
+
+.desc{
+  font-size:13px;
+  opacity:0.7;
+  margin-bottom:15px;
+}
+
+.cantidad{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:20px 0;
+}
+
+.cantidad button{
+  width:48px;
+  height:48px;
+  border:none;
+  border-radius:12px;
+  font-size:22px;
+  color:white;
+  cursor:pointer;
+}
+
+.menos{
+  background: linear-gradient(45deg,#ff2d2d,#ff6b6b);
+}
+
+.mas{
+  background: linear-gradient(45deg,#1d4ed8,#60a5fa);
+}
+
+#cantidad{
+  margin:0 20px;
+  font-size:24px;
+}
+
+.total-box{
+  background: #020617;
+  border-radius:14px;
+  padding:18px;
+  margin-top:10px;
+}
+
+.total-box span{
+  color:#3b82f6;
+  font-size:28px;
+  font-weight:bold;
+}
+
+.comprar{
+  margin-top:20px;
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:bold;
+  color:white;
+  cursor:pointer;
+  background: linear-gradient(45deg,#ff2d2d,#ff0000);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+  <h2>PEDIDO</h2>
+
+  <p class="product">Difusor de Aluminio</p>
+  <p class="desc">Cocción uniforme sin quemar alimentos</p>
+
+  <div class="cantidad">
+    <button class="menos" onclick="cambiar(-1)">−</button>
+    <span id="cantidad">1</span>
+    <button class="mas" onclick="cambiar(1)">+</button>
+  </div>
+
+  <div class="total-box">
+    TOTAL: $<span id="total">20000</span>
+  </div>
+
+  <a id="btn" target="_blank">
+    <button class="comprar">COMPRAR POR WHATSAPP</button>
+  </a>
+</div>
+
+<script>
+let precio = 20000;
+let cantidad = 1;
+
+function cambiar(valor){
+  cantidad += valor;
+
+  if(cantidad < 1) cantidad = 1;
+
+  document.getElementById("cantidad").innerText = cantidad;
+  document.getElementById("total").innerText = precio * cantidad;
+
+  let mensaje = "Hola, quiero comprar " + cantidad + " difusor(es)";
+
+  document.getElementById("btn").href =
+  "https://wa.me/5491130774168?text=" + encodeURIComponent(mensaje);
+}
+</script>
+
+</body>
+</html>
